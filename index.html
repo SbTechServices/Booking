@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SB Tech Services</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+padding:20px;
+background:linear-gradient(rgba(0,0,0,0.85),rgba(0,0,0,0.85)),url("IMG_2634.jpeg");
+background-size:cover;
+background-position:center;
+color:white;
+}
+
+.header{text-align:center;margin-bottom:25px;}
+.header h1{color:#ffcc00;font-size:34px;margin-bottom:5px;}
+
+input,select{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:none;
+margin-bottom:12px;
+font-size:16px;
+}
+
+.category-btn{
+padding:8px 15px;
+margin:5px;
+border-radius:20px;
+border:none;
+font-weight:bold;
+cursor:pointer;
+background:white;
+}
+
+.category-btn:hover{background:#ffcc00;}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:12px;
+margin-top:15px;
+}
+
+@media(max-width:600px){
+.grid{grid-template-columns:repeat(2,1fr);}
+}
+
+.item{
+background:#1b1b1b;
+border-radius:12px;
+padding:14px;
+text-align:center;
+border:1px solid #333;
+}
+
+.item.active{
+border:2px solid #ffcc00;
+}
+
+.item img{width:60px;}
+.item-price{color:#ffcc00;}
+
+.counter{
+display:flex;
+justify-content:center;
+gap:8px;
+margin-top:5px;
+}
+
+.counter button{
+width:28px;
+height:28px;
+border:none;
+border-radius:6px;
+background:#ffcc00;
+font-weight:bold;
+}
+
+.price-box{
+margin-top:20px;
+background:#1b1b1b;
+padding:15px;
+border-radius:10px;
+}
+
+.total{font-size:22px;color:#ffcc00;margin-top:5px;}
+
+#wsBtn{
+width:100%;
+padding:15px;
+background:#25D366;
+color:white;
+border:none;
+border-radius:25px;
+font-size:20px;
+margin-top:15px;
+}
+
+#wsBtn:disabled{background:gray;}
+
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+display:none;
+align-items:center;
+justify-content:center;
+}
+
+.popup-box{
+background:#1b1b1b;
+padding:20px;
+border-radius:12px;
+width:90%;
+max-width:400px;
+}
+
+.confirm{background:#25D366;color:white;}
+.cancel{background:gray;color:white;}
+
+.float-wa{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+border-radius:50%;
+width:60px;
+height:60px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.float-wa img{width:35px;}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h1>SB TECH SERVICES</h1>
+<p>Servis Buang & Angkut Barang</p>
+</div>
+
+<input id="nama" placeholder="Nama anda">
+
+<select id="area" onchange="updateArea()">
+<option value="">Pilih Area</option>
+<option>Kinarut</option>
+<option>Papar</option>
+<option>Putatan</option>
+<option>Penampang</option>
+<option>Kota Kinabalu</option>
+<option>Inanam</option>
+</select>
+
+<select id="rumah">
+<option value="">Jenis Premis</option>
+<option>Landed</option>
+<option>Apartment / Flat</option>
+<option>Kondominium</option>
+<option>Rumah Kampung</option>
+<option>Kedai / Shoplot</option>
+<option>Office</option>
+<option>Gudang</option>
+</select>
+
+<input type="date" id="tarikh">
+
+<h3>Kategori</h3>
+
+<button class="category-btn" onclick="showCategory('perabot')">Perabot (<span id="count-perabot">0</span>)</button>
+<button class="category-btn" onclick="showCategory('elektrik')">Elektrik (<span id="count-elektrik">0</span>)</button>
+<button class="category-btn" onclick="showCategory('sampah')">Sampah (<span id="count-sampah">0</span>)</button>
+<button class="category-btn" onclick="showCategory('servis')">Servis (<span id="count-servis">0</span>)</button>
+
+<!-- PERABOT -->
+
+<div id="perabot" class="grid category">
+
+<div class="item"><img src="https://img.icons8.com/fluency/96/sofa.png"><div>Sofa</div><div class="item-price">RM80</div><div class="counter"><button onclick="minus(this,80)">-</button><span class="qty">0</span><button onclick="plus(this,80)">+</button></div></div>
+<div class="item"><img src="https://img.icons8.com/fluency/96/sofa.png"><div>Sofa L Shape</div><div class="item-price">RM120</div><div class="counter"><button onclick="minus(this,120)">-</button><span class="qty">0</span><button onclick="plus(this,120)">+</button></div></div>
+<div class="item"><img src="https://img.icons8.com/fluency/96/wardrobe.png"><div>Almari</div><div class="item-price">RM70</div><div class="counter"><button onclick="minus(this,70)">-</button><span class="qty">0</span><button onclick="plus(this,70)">+</button></div></div>
+<div class="item"><img src="https://img.icons8.com/fluency/96/bed.png"><div>Katil</div><div class="item-price">RM80</div><div class="counter"><button onclick="minus(this,80)">-</button><span class="qty">0</span><button onclick="plus(this,80)">+</button></div></div>
+<div class="item"><img src="https://img.icons8.com/fluency/96/bed.png"><div>Tilam</div><div class="item-price">RM40</div><div class="counter"><button onclick="minus(this,40)">-</button><span class="qty">0</span><button onclick="plus(this,40)">+</button></div></div>
+<div class="item"><img src="https://img.icons8.com/fluency/96/table.png"><div>Meja</div><div class="item-price">RM50</div><div class="counter"><button onclick="minus(this,50)">-</button><span class="qty">0</span><button onclick="plus(this,50)">+</button></div></div>
+<div class="item"><img src="https://img.icons8.com/fluency/96/table.png"><div>Meja Makan</div><div class="item-price">RM60</div><div class="counter"><button onclick="minus(this,60)">-</button><span class="qty">0</span><button onclick="plus(this,60)">+</button></div></div>
+<div class="item"><img src="https://img.icons8.com/fluency/96/chair.png"><div>Kerusi</div><div class="item-price">RM30</div><div class="counter"><button onclick="minus(this,30)">-</button><span class="qty">0</span><button onclick="plus(this,30)">+</button></div></div>
+<div class="item"><img src="https://img.icons8.com/fluency/96/books.png"><div>Rak Buku</div><div class="item-price">RM60</div><div class="counter"><button onclick="minus(this,60)">-</button><span class="qty">0</span><button onclick="plus(this,60)">+</button></div></div>
+<div class="item"><img src="https://img.icons8.com/fluency/96/kitchen-room.png"><div>Kabinet Dapur</div><div class="item-price">RM50</div><div class="counter"><button onclick="minus(this,50)">-</button><span class="qty">0</span><button onclick="plus(this,50)">+</button></div></div>
+<div class="item"><img src="https://img.icons8.com/fluency/96/dressing-table.png"><div>Meja Solek</div><div class="item-price">RM40</div><div class="counter"><button onclick="minus(this,40)">-</button><span class="qty">0</span><button onclick="plus(this,40)">+</button></div></div>
+<div class="item"><img src="https://img.icons8.com/fluency/96/tv.png"><div>TV Cabinet</div><div class="item-price">RM40</div><div class="counter"><button onclick="minus(this,40)">-</button><span class="qty">0</span><button onclick="plus(this,40)">+</button></div></div>
+
+</div>
+
+<!-- ELEKTRIK -->
+
+<div id="elektrik" class="grid category" style="display:none">
+
+<div class="item"><img src="https://img.icons8.com/fluency/96/tv.png"><div>TV</div><div class="item-price">RM30</div><div class="counter"><button onclick="minus(this,30)">-</button><span class="qty">0</span><button onclick="plus(this,30)">+</button></div></div>
+<div class="item"><img src="https://img.icons8.com/fluency/96/microwave.png"><div>Microwave</div><div class="item-price">RM30</div><div class="counter"><button onclick="minus(this,30)">-</button><span class="qty">0</span><button onclick="plus(this,30)">+</button></div></div>
+<div class="item"><img src="https://img.icons8.com/fluency/96/microwave.png"><div>Oven</div><div class="item-price">RM25</div><div class="counter"><button onclick="minus(this,25)">-</button><span class="qty">0</span><button onclick="plus(this,25)">+</button></div></div>
+<div class="item"><img src="https://img.icons8.com/fluency/96/fan.png"><div>Kipas</div><div class="item-price">RM20</div><div class="counter"><button onclick="minus(this,20)">-</button><span class="qty">0</span><button onclick="plus(this,20)">+</button></div></div>
+<div class="item"><img src="https://img.icons8.com/fluency/96/water-heater.png"><div>Water Heater</div><div class="item-price">RM20</div><div class="counter"><button onclick="minus(this,20)">-</button><span class="qty">0</span><button onclick="plus(this,20)">+</button></div></div>
+<div class="item"><img src="https://img.icons8.com/fluency/96/air-conditioner.png"><div>Aircond</div><div class="item-price">RM50</div><div class="counter"><button onclick="minus(this,50)">-</button><span class="qty">0</span><button onclick="plus(this,50)">+</button></div></div>
+<div class="item"><img src="https://img.icons8.com/fluency/96/stand-mixer.png"><div>Blender</div><div class="item-price">RM20</div><div class="counter"><button onclick="minus(this,20)">-</button><span class="qty">0</span><button onclick="plus(this,20)">+</button></div></div>
+
+</div>
+
+<!-- SAMPAH -->
+
+<div id="sampah" class="grid category" style="display:none">
+
+<div class="item"><img src="https://img.icons8.com/fluency/96/cardboard-box.png"><div>Kotak Barang</div><div class="item-price">RM20</div><div class="counter"><button onclick="minus(this,20)">-</button><span class="qty">0</span><button onclick="plus(this,20)">+</button></div></div>
+<div class="item"><img src="https://img.icons8.com/fluency/96/shopping-bag.png"><div>Beg Plastik</div><div class="item-price">RM20</div><div class="counter"><button onclick="minus(this,20)">-</button><span class="qty">0</span><button onclick="plus(this,20)">+</button></div></div>
+<div class="item"><img src="https://img.icons8.com/fluency/96/wood.png"><div>Kayu / Papan</div><div class="item-price">RM40</div><div class="counter"><button onclick="minus(this,40)">-</button><span class="qty">0</span><button onclick="plus(this,40)">+</button></div></div>
+<div class="item"><img src="https://img.icons8.com/fluency/96/metal.png"><div>Besi Scrap</div><div class="item-price">RM40</div><div class="counter"><button onclick="minus(this,40)">-</button><span class="qty">0</span><button onclick="plus(this,40)">+</button></div></div>
+<div class="item"><img src="https://img.icons8.com/fluency/96/rug.png"><div>Karpet</div><div class="item-price">RM40</div><div class="counter"><button onclick="minus(this,40)">-</button><span class="qty">0</span><button onclick="plus(this,40)">+</button></div></div>
+<div class="item"><img src="https://img.icons8.com/fluency/96/box.png"><div>Barang Campur</div><div class="item-price">RM50</div><div class="counter"><button onclick="minus(this,50)">-</button><span class="qty">0</span><button onclick="plus(this,50)">+</button></div></div>
+<div class="item"><img src="https://img.icons8.com/fluency/96/brick.png"><div>Sisa Renovation</div><div class="item-price">RM60</div><div class="counter"><button onclick="minus(this,60)">-</button><span class="qty">0</span><button onclick="plus(this,60)">+</button></div></div>
+
+</div>
+
+<!-- SERVIS -->
+
+<div id="servis" class="grid category" style="display:none">
+
+<div class="item"><img src="https://img.icons8.com/fluency/96/safety-helmet.png"><div>Angkut Barang</div><div class="item-price">RM100</div><div class="counter"><button onclick="minus(this,100)">-</button><span class="qty">0</span><button onclick="plus(this,100)">+</button></div></div>
+<div class="item"><img src="https://img.icons8.com/fluency/96/truck.png"><div>Pindah Rumah</div><div class="item-price">RM150</div><div class="counter"><button onclick="minus(this,150)">-</button><span class="qty">0</span><button onclick="plus(this,150)">+</button></div></div>
+<div class="item"><img src="https://img.icons8.com/fluency/96/lawn-mower.png"><div>Potong Rumput</div><div class="item-price">RM60</div><div class="counter"><button onclick="minus(this,60)">-</button><span class="qty">0</span><button onclick="plus(this,60)">+</button></div></div>
+<div class="item"><img src="https://img.icons8.com/fluency/96/clean.png"><div>Cuci Rumah</div><div class="item-price">RM80</div><div class="counter"><button onclick="minus(this,80)">-</button><span class="qty">0</span><button onclick="plus(this,80)">+</button></div></div>
+<div class="item"><img src="https://img.icons8.com/fluency/96/warehouse.png"><div>Cuci Gudang</div><div class="item-price">RM70</div><div class="counter"><button onclick="minus(this,70)">-</button><span class="qty">0</span><button onclick="plus(this,70)">+</button></div></div>
+<div class="item"><img src="https://img.icons8.com/fluency/96/settings.png"><div>Servis Custom</div><div class="item-price">RM50</div><div class="counter"><button onclick="minus(this,50)">-</button><span class="qty">0</span><button onclick="plus(this,50)">+</button></div></div>
+
+</div>
+
+<div class="price-box">
+
+Jumlah Barang: <span id="jumlah">0</span><br>
+Harga Barang: RM <span id="barang">0</span><br>
+Caj Kawasan: RM <span id="areaPrice">0</span><br>
+Estimate Pickup: <span id="pickup">-</span>
+
+<div class="total">
+TOTAL: RM <span id="total">0</span>
+</div>
+
+</div>
+
+<button id="wsBtn" onclick="preview()" disabled>
+BOOK WHATSAPP
+</button>
+
+<div class="popup" id="popup">
+<div class="popup-box">
+<h3>Confirm Booking</h3>
+<div id="invoice"></div>
+<button class="confirm" onclick="sendWhatsapp()">Confirm WhatsApp</button>
+<button class="cancel" onclick="closePopup()">Cancel</button>
+</div>
+</div>
+
+<a href="https://wa.me/601113050760" target="_blank" class="float-wa">
+<img src="https://img.icons8.com/fluency/96/whatsapp.png">
+</a>
+
+<script>
+
+let barang=0
+let jumlah=0
+let cajArea=0
+
+function plus(btn,harga){
+
+let item=btn.closest(".item")
+let q=item.querySelector(".qty")
+
+let v=parseInt(q.innerText)
+v++
+
+q.innerText=v
+
+barang+=harga
+jumlah++
+
+item.classList.add("active")
+
+updateCategoryCounts()
+update()
+
+}
+
+function minus(btn,harga){
+
+let item=btn.closest(".item")
+let q=item.querySelector(".qty")
+
+let v=parseInt(q.innerText)
+
+if(v>0){
+
+v--
+q.innerText=v
+
+barang-=harga
+jumlah--
+
+if(v==0){
+item.classList.remove("active")
+}
+
+updateCategoryCounts()
+update()
+
+}
+
+}
+
+function update(){
+
+let total=barang+cajArea
+
+document.getElementById("jumlah").innerText=jumlah
+document.getElementById("barang").innerText=barang
+document.getElementById("areaPrice").innerText=cajArea
+document.getElementById("total").innerText=total
+
+let pickup="-"
+
+if(jumlah>0){
+pickup="1 - 3 jam"
+}
+
+document.getElementById("pickup").innerText=pickup
+
+if(jumlah>0){
+wsBtn.disabled=false
+}else{
+wsBtn.disabled=true
+}
+
+}
+
+function updateArea(){
+
+let a=document.getElementById("area").value
+
+cajArea=0
+
+if(a=="Putatan")cajArea=10
+if(a=="Penampang")cajArea=20
+if(a=="Kota Kinabalu")cajArea=20
+if(a=="Inanam")cajArea=30
+
+update()
+
+}
+
+function updateCategoryCounts() {
+  
+  let perabot = 0
+  document.querySelectorAll("#perabot .qty").forEach(q => {
+    perabot += parseInt(q.innerText)
+  })
+  
+  let elektrik = 0
+  document.querySelectorAll("#elektrik .qty").forEach(q => {
+    elektrik += parseInt(q.innerText)
+  })
+  
+  let sampah = 0
+  document.querySelectorAll("#sampah .qty").forEach(q => {
+    sampah += parseInt(q.innerText)
+  })
+  
+  let servis = 0
+  document.querySelectorAll("#servis .qty").forEach(q => {
+    servis += parseInt(q.innerText)
+  })
+  
+  document.getElementById("count-perabot").innerText = perabot
+  document.getElementById("count-elektrik").innerText = elektrik
+  document.getElementById("count-sampah").innerText = sampah
+  document.getElementById("count-servis").innerText = servis
+  
+  
+  // highlight kategori
+  let btnPerabot = document.querySelector('[onclick="showCategory(\'perabot\')"]')
+  let btnElektrik = document.querySelector('[onclick="showCategory(\'elektrik\')"]')
+  let btnSampah = document.querySelector('[onclick="showCategory(\'sampah\')"]')
+  let btnServis = document.querySelector('[onclick="showCategory(\'servis\')"]')
+  
+  btnPerabot.style.background = perabot > 0 ? "#ffcc00" : "white"
+  btnElektrik.style.background = elektrik > 0 ? "#ffcc00" : "white"
+  btnSampah.style.background = sampah > 0 ? "#ffcc00" : "white"
+  btnServis.style.background = servis > 0 ? "#ffcc00" : "white"
+  
+}
+
+function showCategory(c){
+document.querySelectorAll(".category").forEach(e=>{
+e.style.display="none"
+})
+
+document.getElementById(c).style.display="grid"
+
+}
+
+function preview(){
+
+let nama=document.getElementById("nama").value
+let area=document.getElementById("area").value
+let rumah=document.getElementById("rumah").value
+let tarikhRaw = document.getElementById("tarikh").value
+let tarikh = ""
+
+if (tarikhRaw) {
+  let p = tarikhRaw.split("-")
+  tarikh = p[2] + "-" + p[1] + "-" + p[0].slice(2)
+}
+
+let total=barang+cajArea
+
+let barangList = ""
+
+document.querySelectorAll(".item").forEach(item => {
+  
+  let qty = parseInt(item.querySelector(".qty").innerText)
+  
+  if (qty > 0) {
+    
+    let nama = item.querySelector("div").innerText
+    
+    barangList += "• " + nama + " (" + qty + ")<br>"
+    
+  }
+  
+})
+
+document.getElementById("invoice").innerHTML=
+
+"Nama: "+nama+"<br>"+
+"Area: "+area+"<br>"+
+"Jenis Premis: "+rumah+"<br>"+
+"Tarikh Pickup: "+tarikh+"<br><br>"+
+"<b>Barang Dipilih:</b><br>"+barangList+"<br>"+
+
+"Jumlah Barang: "+jumlah+"<br>"+
+"Anggaran Harga: RM"+total+"<br><br>"+
+
+"<small>*Ini hanya anggaran harga. Harga sebenar mungkin berubah bergantung kepada jumlah, saiz atau keadaan barang yang perlu diangkut. Sila hantar gambar untuk anggaran tepat.</small>"
+
+document.getElementById("popup").style.display="flex"
+
+}
+
+function closePopup(){
+document.getElementById("popup").style.display="none"
+}
+
+function sendWhatsapp() {
+  
+  let tarikhRaw = document.getElementById("tarikh").value
+  let tarikh = ""
+  
+  if (tarikhRaw) {
+    let p = tarikhRaw.split("-")
+    tarikh = p[2] + "-" + p[1] + "-" + p[0].slice(2)
+  }
+  
+  let total = barang + cajArea
+  let barangList = ""
+
+document.querySelectorAll(".item").forEach(item => {
+  
+  let qty = parseInt(item.querySelector(".qty").innerText)
+  
+  if (qty > 0) {
+    
+    let nama = item.children[1].innerText.trim()
+    
+    barangList += "• " + nama + " (" + qty + ")\n"
+    
+  }
+  
+})
+let msg=
+
+"Hi SB Tech Services 👋\n\n"+
+"Nama: "+document.getElementById("nama").value+"\n"+
+"Area: "+document.getElementById("area").value+"\n"+
+"Jenis Premis: "+document.getElementById("rumah").value+"\n"+
+"Tarikh Pickup: "+tarikh+"\n\n"+
+"Barang Dipilih:\n" + barangList + "\n" +
+  "Jumlah Barang: " + jumlah + "\n" +
+"Anggaran Harga: RM"+total+"\n"+
+"Estimate Pickup: 1-3 jam\n\n"+
+"*Ini hanya anggaran harga. Harga sebenar mungkin berubah bergantung kepada jumlah, saiz atau keadaan barang yang perlu diangkut."
+
+window.location.href="https://wa.me/601113050760?text="+encodeURIComponent(msg)
+
+}
+
+showCategory("perabot")
+
+</script>
+
+</body>
+</html>
